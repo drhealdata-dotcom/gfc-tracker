@@ -88,8 +88,8 @@ nav button.on{color:var(--cap)}nav button.on::before{content:"";position:absolut
 .install div{flex:1;font-size:13.5px}.install b{display:block;font-size:15px}.install button{min-height:40px;margin:0;width:auto}.install .pri{width:auto;min-height:40px;font-size:14px}
 small,.sm{color:var(--mute);font-size:12.5px}
 .chip{display:inline-block;background:var(--soft);border:1px solid var(--line);border-radius:8px;padding:4px 8px;margin:3px;font-size:12px}
-#ov{position:fixed;inset:0;background:rgba(5,12,20,.94);z-index:20;padding:calc(14px + env(safe-area-inset-top)) 14px 14px;overflow:auto;color:#fff}
-#rd{background:#000;border-radius:16px;min-height:240px;padding:8px;margin-bottom:10px;overflow:hidden}#rd video{border-radius:12px}
+#ov{position:fixed;inset:0;background:#050C14;z-index:20;padding:calc(14px + env(safe-area-inset-top)) 14px 14px;overflow:auto;color:#fff}
+#ov>button{width:100%}#rd{background:#000;border-radius:16px;min-height:240px;padding:8px;margin-bottom:10px;overflow:hidden}#rd video{border-radius:12px}
 #co{position:fixed;inset:0;background:#05080C;z-index:20;padding:calc(10px + env(safe-area-inset-top)) 10px 10px;overflow:auto;display:flex;flex-direction:column;gap:6px;color:#fff}#co label{color:#fff;display:flex;gap:10px;align-items:center}
 #cv{max-width:100%;max-height:66vh;display:block;margin:auto;touch-action:none;border-radius:8px}
 #pv{display:flex;flex-wrap:wrap;gap:10px;margin:10px 0;overflow:auto}#pv canvas{background:#fff;border:1px solid var(--line);border-radius:6px;max-width:100%;image-rendering:pixelated;box-shadow:0 1px 4px rgba(0,0,0,.2)}
@@ -104,6 +104,11 @@ small,.sm{color:var(--mute);font-size:12.5px}
 .dg{display:flex;gap:8px;align-items:flex-start;padding:3px 0;font-size:14px}.dg .i{width:18px;height:18px;margin-top:1px}.dg.ok{color:var(--ok-ink)}.dg.bad{color:var(--stop-ink)}
 .hl a{display:inline-block;margin-top:10px;color:var(--cap);font-weight:600}.hl .sub{margin:14px 0 0;font-size:14px;color:var(--mute);font-weight:600}
 #ocr:not(:empty){margin:10px 0}
+#cc{display:flex;gap:10px;align-items:center;margin-bottom:6px}#cc .zr{flex:1}#cc label{color:#fff}#cc button{margin:0;min-height:44px}input[type=range]{padding:0;border:0;background:none;min-height:36px;accent-color:var(--cap)}#tip{color:#C5D3E2;font-size:13px;margin:0 2px 10px}#xb:empty{display:none}.banner .acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}.banner .acts button{margin:0;min-height:40px;width:auto}.banner.bad .acts button{border-color:var(--stop-line)}
+.rec footer .fb{display:flex;gap:8px}.rec footer button.dng{color:var(--stop-ink);border-color:var(--stop-line)}
+#ed{position:fixed;inset:0;background:rgba(5,12,20,.6);z-index:30;display:flex;align-items:flex-end;justify-content:center}#ed[hidden]{display:none}
+#ed .sheet{background:var(--card);color:var(--ink);width:100%;max-width:560px;border-radius:20px 20px 0 0;padding:18px 16px calc(18px + env(safe-area-inset-bottom));max-height:92vh;overflow:auto}#ed h2{margin:0 0 6px}
+.rec footer{flex-wrap:wrap}.rec footer .fb{flex-wrap:wrap}
 </style></head><body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
 <symbol id="i-cam" viewBox="0 0 24 24"><path d="M4 8h3l1.5-2h7L17 8h3a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1z"/><circle cx="12" cy="13.5" r="3.5"/></symbol>
@@ -130,6 +135,7 @@ small,.sm{color:var(--mute);font-size:12.5px}
 <header><div class="brand"><svg viewBox="0 0 30 30" aria-hidden="true"><rect x="9.5" y="2" width="11" height="6" rx="2" fill="#4F8DF5"/><path d="M10.5 8h9v14a4.5 4.5 0 0 1-9 0z" fill="none" stroke="#CFE0F5" stroke-width="1.7"/><path d="M11.4 16h7.2v6a3.6 3.6 0 0 1-7.2 0z" fill="#F1B24A"/></svg><div><b>GFC Tubes</b><span id="stn">This phone</span></div></div><span id="st" class="sync" data-s="wait">Starting</span></header>
 <main>
 <div id="warn" class="banner warn" hidden></div>
+<div id="xb"></div>
 <section id="t-collect">
  <div class="install" data-dis="1" hidden><svg class="i"><use href="#i-dl"/></svg><div><b>Install on this phone</b><span class="ih">In Chrome, tap the menu (three dots), then Install app.</span></div><button class="pri ib" onclick="install()">Install</button><button onclick="hideInst()" aria-label="Dismiss"><svg class="i"><use href="#i-x"/></svg></button></div>
  <div class="step"><span class="n">1</span><h2>Read the bill</h2></div>
@@ -171,7 +177,7 @@ small,.sm{color:var(--mute);font-size:12.5px}
  <div class="panel">
   <label>Station name (for example Collection Room, Lab, Procedure 1)</label><input data-k="sname" placeholder="Collection Room">
   <label>Station code (2 letters or numbers, different on every phone)</label><input data-k="dev" maxlength="2" autocapitalize="characters" autocomplete="off">
-  <small>Add as many phones as you need. Each phone appears in the station list after its first sync.</small>
+  <small>Add as many phones as you need. Each phone appears in the station list after its first sync. Avoid the letters O and I and the numbers 0 and 1, they look alike on labels. Changing the code later is safe: labels already printed keep working.</small>
   <label style="margin-top:10px">Staff name (saved with every step)</label><input data-k="staff">
  </div>
  <h3 class="grp">Drive backup</h3>
@@ -203,9 +209,17 @@ small,.sm{color:var(--mute);font-size:12.5px}
  <input id="rs" type="file" accept=".json" hidden>
 </section>
 </main>
+<div id="ed" hidden role="dialog" aria-modal="true" aria-labelledby="edt" onclick="if(event.target==this)editClose()"><form class="sheet" onsubmit="editSave();return false">
+ <h2 id="edt">Correct patient details</h2>
+ <label for="e-nm">Patient name</label><input id="e-nm" autocomplete="off" autocapitalize="characters">
+ <div class="row"><div><label for="e-ag">Age</label><input id="e-ag" type="number" inputmode="numeric"></div><div><label for="e-sx">Sex</label><select id="e-sx"><option value="M">Male</option><option value="F">Female</option><option value="O">Other</option></select></div></div>
+ <label for="e-uh">UHID</label><input id="e-uh" autocomplete="off" autocapitalize="characters" placeholder="DHH/12345">
+ <p class="hint">The code on the labels stays the same. After you save, print new labels so the printed name is right, and throw the old ones away.</p>
+ <button class="pri" type="submit" style="width:100%">Save changes</button><button type="button" style="width:100%" onclick="editClose()">Cancel</button>
+</form></div>
 <nav><button id="n-collect" class="on" onclick="tab('collect')"><svg class="i"><use href="#i-drop"/></svg>Collect</button><button id="n-scan" onclick="tab('scan')"><svg class="i"><use href="#i-scan"/></svg>Scan</button><button id="n-recs" onclick="tab('recs')"><svg class="i"><use href="#i-list"/></svg>Records</button><button id="n-set" onclick="tab('set')"><svg class="i"><use href="#i-set"/></svg>Settings</button></nav>
 <div id="co" hidden><div>Drag the box over the patient details, from OPD No down to Department. Only this area is read. <b>Drag inside</b> to move it, <b>drag a corner or edge</b> to resize. It is remembered.</div><div class="row"><button class="pri" onclick="readBox()">Read this area</button><button onclick="BX={...DEF};draw()">Reset</button><button onclick="$('#co').hidden=true">Cancel</button></div><label><input type="checkbox" id="au"> Next time, read straight away with this box</label><canvas id="cv"></canvas></div>
-<div id="ov" hidden><div id="rd"></div><button onclick="$('#ph').click()"><svg class="i"><use href="#i-cam"/></svg>Take a photo of the code</button><input id="ph" type="file" accept="image/*" capture="environment" hidden><div id="rd2" hidden></div><input id="man" placeholder="Or type the code"><div class="row"><button class="pri" onclick="manual()">Use this code</button><button onclick="closeScan()">Cancel</button></div></div>
+<div id="ov" hidden><div id="rd"></div><div id="cc" hidden><div class="zr"><label for="zm">Zoom</label><input id="zm" type="range" oninput="setZoom(this.value)"></div><button id="tt" type="button" onclick="torch()">Light on</button></div><p id="tip">Hold the phone 10 to 15 cm from the tube. Turn the code to face the camera. Use Zoom or Light if the code is small or dim.</p><button onclick="$('#ph').click()"><svg class="i"><use href="#i-cam"/></svg>Take a photo of the code</button><input id="ph" type="file" accept="image/*" capture="environment" hidden><div id="rd2" hidden></div><input id="man" placeholder="Or type the code"><div class="row"><button class="pri" onclick="manual()">Use this code</button><button onclick="closeScan()">Cancel</button></div></div>
 <div id="pr"></div>
 <script>
 /* QR encoder: Kazuhiko Arase qrcode.js, MIT license (http://www.d-project.com/). "QR Code" is a registered trademark of DENSO WAVE INCORPORATED. Code 128 encoder written for this app. Built in so labels never depend on a download. */
@@ -1124,11 +1138,14 @@ window.JsBarcode=function(el,text,o){o=o||{};const w=o.width||1,h=o.height||100,
 <script>
 const $=s=>document.querySelector(s),LS=localStorage;
 let S={dev:'A',staff:'',url:'',key:'',code:'qr',paper:'roll',w:50,h:30,lay:'tube',dpi:203,snd:'both',vol:'1',sname:'',dev:(()=>{const a='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';return a[Math.random()*a.length|0]+a[Math.random()*a.length|0]})(),...JSON.parse(LS.gfcS||'{}')},R=JSON.parse(LS.gfcR||'{}'),mode='p',first=null,H5=null,CB=null,lf=null,busy=0;
-const COLS=['id','uhid','name','age','sex','tubes','ct','cb','pt','pb','vt','vb','vr','dev','pv','pvb','vn'],G=[['ct','cb','tubes'],['pt','pb','tubes'],['pv','pvb'],['vt','vb','vr','vn']];
+const COLS=['id','uhid','name','age','sex','tubes','ct','cb','pt','pb','vt','vb','vr','dev','pv','pvb','vn','iid','et','eb'],G=[['ct','cb','tubes'],['pt','pb','tubes'],['pv','pvb'],['vt','vb','vr','vn']];
 const save=()=>{LS.gfcS=JSON.stringify(S);LS.gfcR=JSON.stringify(R)};
 const p2=n=>String(n).padStart(2,'0');
+const BUILD=7,ALPHA='ABCDEFGHJKLMNPQRSTUVWXYZ23456789',OK2=/^[A-Z0-9]{2}$/;let AGAIN=0,RLB=0,RLN=0,RT='Registered',EDI=null;
+const rcode=()=>{const u=new Set((S.sts||[]).map(x=>x.code));let c;do{c=ALPHA[Math.random()*32|0]+ALPHA[Math.random()*32|0]}while(u.has(c));return c};
+{const was=JSON.parse(LS.gfcS||'{}').dev;if(!OK2.test(was||'')){S.dev=rcode();S.auto=1;if(was)S.cn='This phone had station code "'+was+'", which other phones can share. It now uses '+S.dev+'. You can change it in Settings.';save()}}
 const by=()=>(S.staff+(S.sname?' @ '+S.sname:'')).trim();
-const now=()=>{const d=new Date();return d.getFullYear()+'-'+p2(d.getMonth()+1)+'-'+p2(d.getDate())+' '+p2(d.getHours())+':'+p2(d.getMinutes())+':'+p2(d.getSeconds())};
+const now=()=>{const d=new Date(Date.now()+19800000);return d.getUTCFullYear()+'-'+p2(d.getUTCMonth()+1)+'-'+p2(d.getUTCDate())+' '+p2(d.getUTCHours())+':'+p2(d.getUTCMinutes())+':'+p2(d.getUTCSeconds())};
 const fmt=t=>t?t.slice(8,10)+'/'+t.slice(5,7)+' '+t.slice(11,16):'—';
 const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const libs={},lib=us=>libs[us]||(libs[us]=(async()=>{for(const u of [].concat(us)){try{await new Promise((ok,no)=>{const s=document.createElement('script');s.src=u;s.onload=ok;s.onerror=no;document.head.append(s)});return}catch(e){}}delete libs[us];throw new Error('could not load library - check internet')})());
@@ -1148,7 +1165,16 @@ function announce(k){const m=S.snd||'both';if(m=='off')return;
 const testSnd=()=>{announce('match');setTimeout(()=>announce('mismatch'),2500)};
 /* ---------- scanner ---------- */
 const FMT=['qr_code','code_128'],H5U=['https://cdn.jsdelivr.net/npm/html5-qrcode@2.3.8/html5-qrcode.min.js','https://unpkg.com/html5-qrcode@2.3.8/html5-qrcode.min.js'];
-let STM=null,NOCAM=0;const live=()=>/^https?:$/.test(location.protocol)&&window.isSecureContext&&!!(navigator.mediaDevices&&navigator.mediaDevices.getUserMedia);
+let STM=null,NOCAM=0;
+const VID={facingMode:{ideal:'environment'},width:{ideal:1920},height:{ideal:1080},frameRate:{ideal:30}};
+let TRK=null,TON=false;
+function camTools(tr){TRK=tr;TON=false;$('#tt').textContent='Light on';let c={};try{c=tr.getCapabilities?tr.getCapabilities():{}}catch(e){}
+ try{tr.applyConstraints({advanced:[{focusMode:'continuous'}]}).catch(()=>{})}catch(e){}
+ const z=$('#zm');z.parentNode.hidden=!c.zoom;$('#tt').hidden=!c.torch;
+ if(c.zoom){z.min=c.zoom.min;z.max=Math.min(c.zoom.max,8);z.step=c.zoom.step||.1;const v=Math.min(z.max,Math.max(c.zoom.min,2));z.value=v;setZoom(v)}
+ $('#cc').hidden=!(c.zoom||c.torch)}
+const setZoom=v=>{try{TRK&&TRK.applyConstraints({advanced:[{zoom:+v}]}).catch(()=>{})}catch(e){}};
+async function torch(){if(!TRK)return;TON=!TON;try{await TRK.applyConstraints({advanced:[{torch:TON}]})}catch(e){TON=!TON}$('#tt').textContent=TON?'Light off':'Light on'}const live=()=>/^https?:$/.test(location.protocol)&&window.isSecureContext&&!!(navigator.mediaDevices&&navigator.mediaDevices.getUserMedia);
 const camErr=e=>e&&e.name=='NotAllowedError'?'Camera permission is blocked. Tap the lock icon in Chrome > Permissions > Camera > Allow, then retry.':e&&e.name=='NotReadableError'?'Camera is in use by another app. Close it and retry.':!window.isSecureContext||!navigator.mediaDevices?'Live camera needs the https link of the app (not a file saved on the phone).':String(e&&e.message||e);
 function hit(v){if(!CB)return;const f=CB;CB=null;stop().then(()=>{$('#ov').hidden=true;beep();f(v.trim())})}
 async function scan(cb){CB=cb;$('#ov').hidden=false;$('#man').value='';
@@ -1156,13 +1182,14 @@ async function scan(cb){CB=cb;$('#ov').hidden=false;$('#man').value='';
  $('#rd').textContent='Starting camera...';
  try{if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia)throw new Error('no camera API');
   let bd=null;try{if('BarcodeDetector' in window)bd=new BarcodeDetector({formats:FMT})}catch(e){}
-  if(bd){STM=await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:'environment'}},audio:false});
-   const v=document.createElement('video');v.setAttribute('playsinline','');v.muted=true;v.style.width='100%';v.srcObject=STM;$('#rd').innerHTML='';$('#rd').append(v);await v.play();
+  if(bd){STM=await navigator.mediaDevices.getUserMedia({video:VID,audio:false});
+   const v=document.createElement('video');v.setAttribute('playsinline','');v.muted=true;v.style.width='100%';v.srcObject=STM;$('#rd').innerHTML='';$('#rd').append(v);await v.play();camTools(STM.getVideoTracks()[0]);
    const tick=async()=>{if(!STM)return;try{const r=await bd.detect(v);if(r.length&&r[0].rawValue)return hit(r[0].rawValue)}catch(e){}setTimeout(tick,150)};tick();return}
   await lib(H5U);H5=new Html5Qrcode('rd',{formatsToSupport:[Html5QrcodeSupportedFormats.QR_CODE,Html5QrcodeSupportedFormats.CODE_128],verbose:false});
-  await H5.start({facingMode:'environment'},{fps:10},t=>{if(H5)hit(t)},()=>{})
+  const onok=t=>{if(H5)hit(t)};try{await H5.start({facingMode:'environment'},{fps:10,videoConstraints:VID},onok,()=>{})}catch(e0){await H5.start({facingMode:'environment'},{fps:10},onok,()=>{})}
+  const vv=$('#rd video');if(vv&&vv.srcObject)camTools(vv.srcObject.getVideoTracks()[0])
  }catch(e){if(e&&e.name=='NotAllowedError')NOCAM=1;$('#rd').textContent='Live camera is blocked here. Tap Photo scan to use your camera app instead, or type the code. ('+camErr(e)+')'}}
-async function stop(){if(STM){STM.getTracks().forEach(t=>t.stop());STM=null}const h=H5;H5=null;if(h)try{await h.stop();h.clear()}catch(e){}}
+async function stop(){TRK=null;$('#cc').hidden=true;if(STM){STM.getTracks().forEach(t=>t.stop());STM=null}const h=H5;H5=null;if(h)try{await h.stop();h.clear()}catch(e){}}
 async function closeScan(){await stop();$('#ov').hidden=true}
 async function manual(){const v=$('#man').value.trim();if(!v)return;const f=CB;await closeScan();f&&f(v)}
 $('#ph').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;let v='';$('#rd').textContent='Reading photo...';
@@ -1274,9 +1301,10 @@ async function mkPDF(cs){const E=new TextEncoder(),P=[],O=[];let L=0;const w=x=>
 async function savePDF(){if(!LC.length)return;dl(PN+'.pdf',await mkPDF(LC),'application/pdf')}
 async function sharePDF(){if(!LC.length)return;const b=await mkPDF(LC),f=new File([b],PN+'.pdf',{type:'application/pdf'});
  if(navigator.canShare&&navigator.canShare({files:[f]})){try{await navigator.share({files:[f],title:PN})}catch(e){}}else{dl(PN+'.pdf',b,'application/pdf');alert('Sharing is not available here. The PDF was saved to Downloads as '+PN+'.pdf')}}
-function gen(){const nm=$('#nm').value.trim(),uh=$('#uh').value.trim();if(!nm||!uh)return alert('Name and UHID are required');if(!S.dev)return alert('Set this phone\'s station code in Settings first');if(S.clash)return alert('Station code '+S.dev+' is already used by another phone ('+S.clash+'). Change this phone\'s code in Settings, then try again.');
- const d=now().slice(2,10).replace(/-/g,'');if((S.sq||{}).d!==d)S.sq={d,n:0};const n=++S.sq.n;
- const r={id:d+S.dev+String(n).padStart(3,'0'),uhid:uh,name:nm,age:$('#ag').value,sex:$('#sx').value,tubes:+$('#tb').value||2,ct:now(),cb:by(),dev:S.dev};
+function newId(){const d=now().slice(2,10).replace(/-/g,'');if((S.sq||{}).d!==d)S.sq={d,n:0};let id;
+ do{id=d+S.dev+String(++S.sq.n).padStart(3,'0')}while(R[id]||(S.gone||[]).includes(id)||(S.hot||[]).includes(id)||(S.rl||[]).some(x=>x.o==id));return id}
+function gen(){const nm=$('#nm').value.trim(),uh=$('#uh').value.trim();if(!nm||!uh)return alert('Name and UHID are required');if(!OK2.test(S.dev||''))return alert('Station code must be 2 letters or numbers. Set it in Settings first.');if(S.clash)return alert('Station code '+S.dev+' is already used by another phone ('+S.clash+'). Change this phone\'s code in Settings, then try again.');
+ RT='Registered';const r={id:newId(),uhid:uh,name:nm,age:$('#ag').value,sex:$('#sx').value,tubes:+$('#tb').value||2,ct:now(),cb:by(),dev:S.dev};
  R[r.id]=r;touch(r);LR=r;regStat();if(safeLabels(r,+$('#pc').value))$('#pbtn').scrollIntoView()}
 function reprint(id){tab('collect');if(safeLabels(R[id],1))$('#pv').scrollIntoView()}
 function safeLabels(r,pc){const e=$('#lerr');try{showLabels(r,pc);e.hidden=true;return true}catch(x){$('#pv').replaceChildren();$('#pbtn').hidden=true;e.hidden=false;e.innerHTML=bn('bad','xc','Labels could not be drawn',esc(x&&x.message||x)+'. The patient is saved. Open Settings, tap Check this phone, and tell me what it says.');return false}}
@@ -1285,9 +1313,14 @@ const ic=(n,c='')=>`<svg class="i ${c}"><use href="#i-${n}"/></svg>`;
 const sexn=s=>({M:'Male',F:'Female',O:'Other'}[s]||s||'');
 const bn=(k,i,t,m,res)=>`<div class="banner ${k}${res?' res':''}" role="${k=='bad'?'alert':'status'}">${ic(i)}<div><b>${t}</b>${m?`<span>${m}</span>`:''}</div></div>`;
 const who=(r,x)=>`<div class="who"><div class="nm">${esc(r.name)}</div><div class="pl"><span class="pill">${esc(r.age)} yrs, ${sexn(r.sex)}</span><span class="pill m">${esc(r.uhid)}</span><span class="pill m">${sid(r.id)}</span>${x||''}</div></div>`;
+const isHot=id=>{const n=sid(id);return (S.hot||[]).includes(n)||!!(S.cl||{})[n]||(S.rl||[]).some(x=>x.o==n)};
+const blk=id=>{const n=sid(id);
+ if(isHot(n))return bn('bad','xc','Stop. This code is not safe','Code <b>'+esc(n)+'</b> was printed for two different patients. Do not use any label with this code. Make new labels in the Records tab.');
+ if((S.gone||[]).includes(n))return bn('bad','xc','Stop. This label was replaced','Code <b>'+esc(n)+'</b> was deleted or re-made. Do not use this label.');return''};
 const miss=id=>bn('bad','xc','Code not found',`${esc(id)} is not on this phone yet. Open Settings, tap Sync with Drive now, then scan again.`);
 function go(){scan(t=>mode=='p'?proc(t):ver(t))}
 function proc(t){const c=pcode(t),id=c.id,r=fr(id);
+ {const b=blk(id);if(b){announce('mismatch');$('#res').innerHTML=b;return}}
  if(c.k=='P'){announce('needtube');$('#res').innerHTML=bn('bad','xc','That is the patient copy','Scan a tube label to mark processing.');return}
  if(!r){announce('notfound');$('#res').innerHTML=miss(id);return}
  $('#res').innerHTML=`<div class="panel">${who(r)}<p class="meta">Collected ${fmt(r.ct)}</p>${r.pt?bn('warn','warn','Already processed',fmt(r.pt)+'. Marking it again replaces that time.'):''}<label for="tu">Tubes used</label><input id="tu" type="number" inputmode="numeric" min="1" value="${r.tubes||2}"><button class="pri" onclick="done('${r.id}')">Mark processing done</button></div>`}
@@ -1306,6 +1339,7 @@ function vsUI(msg,nw){const r=VS.r,N=+r.tubes||1,dn=VS.n>=N;
  $('#res').innerHTML=o}
 function confirmPat(){const r=VS.r;VS.ok=1;r.pv=now();r.pvb=by();touch(r);announce('pat');vsUI('');go()}
 function ver(t){const c=pcode(t),r0=fr(c.id);if(VS&&VS.n>=(+VS.r.tubes||1))VS=null;
+ {const b=blk(c.id);if(b){announce('mismatch');if(VS)vsUI(b);else $('#res').innerHTML=b;return}}
  if(!VS){
   if(c.k=='T'){announce('needpatient');$('#res').innerHTML=wbox('Scan the patient copy first','Step 1 of the SOP. That was a tube label.');return}
   if(!r0){announce('notfound');$('#res').innerHTML=miss(c.id);return}
@@ -1315,6 +1349,7 @@ function ver(t){const c=pcode(t),r0=fr(c.id);if(VS&&VS.n>=(+VS.r.tubes||1))VS=nu
  if(c.k=='P'){announce('needtube');vsUI(wbox('That is the patient copy','Scan a tube label.'));return}
  if(c.id!==VS.sid){if(r.vr!='MATCH'){r.vt=now();r.vb=by();r.vr='MISMATCH';touch(r)}VS.log.push('Wrong tube scanned '+fmt(now()));announce('mismatch');
   vsUI(bn('bad','xc','Mismatch. Stop.',`This tube belongs to <b>${r0?esc(r0.name)+', '+esc(r0.age)+' yrs, '+sexn(r0.sex)+', '+esc(r0.uhid):'unknown code '+esc(c.id)}</b>.<br>The patient copy is <b>${esc(r.name)}</b>. Do not use this tube.`,1));return}
+ if(c.k=='T'&&c.n>N){announce('mismatch');vsUI(wbox('Tube '+c.n+' is not part of this set','This patient has only '+N+' tube'+(N>1?'s':'')+'. Check the label.'));return}
  const key=c.k=='T'?c.n:'x'+(VS.n+1);
  if(VS.got[key]){announce('dup');vsUI(wbox((c.n?'Tube '+c.n:'This tube')+' already scanned','Scan the next tube.'));return}
  VS.got[key]=1;VS.n=Object.keys(VS.got).length;r.vt=now();r.vb=by();r.vr='MATCH';r.vn=VS.n;touch(r);
@@ -1328,51 +1363,111 @@ function recs(){const q=$('#q').value.toLowerCase(),td=now().slice(0,10),all=$('
  $('#sum').innerHTML=st(T.length,'Collected')+st(T.filter(r=>r.pt).length,'Processed')+st(T.filter(r=>r.vr=='MATCH'&&(!r.vn||+r.vn>=+r.tubes)).length,'Verified')+st(T.reduce((s,r)=>s+(+r.tubes||0),0),'Tubes');
  const L=Object.values(R).filter(r=>(all||(r.ct||'').startsWith(td))&&(r.name+r.uhid+r.id).toLowerCase().includes(q)).sort((a,b)=>(b.ct||'')>(a.ct||'')?1:-1);
  $('#list').innerHTML=L.map(r=>{const m=r.vr=='MATCH',x=r.vr=='MISMATCH',v=m?'Matched'+(r.vn?', '+r.vn+' of '+r.tubes+' tubes':''):x?'Mismatch':'';
-  return`<div class="rec">${who(r,`<span class="pill">${esc(r.tubes)} tubes</span>`)}<ul class="tlv">`
+  const hot=isHot(r.id);return`<div class="rec">${who(r,`<span class="pill">${esc(r.tubes)} tubes</span>`+(hot?'<span class="pill no">Code shared</span>':''))}<ul class="tlv">`
   +tl(r.ct?'on':'','Collected',wo(r.ct,r.cb))+tl(r.pt?'on':'','Processed',wo(r.pt,r.pb))+tl(r.pv?'on':'','Patient copy checked',wo(r.pv,r.pvb))
-  +tl(m?'on':x?'bad':'','Tubes verified',r.vt?esc(v)+', '+wo(r.vt,r.vb):'Not yet')
-  +`</ul><footer><span class="sy${r.d?' wait':''}">${r.d?'Not on Drive yet':'On Drive'}</span><button onclick="reprint('${r.id}')">${ic('print')}Reprint</button></footer></div>`}).join('')
-  ||`<div class="panel hint">${q||all?'No records match.':'No labels made today yet. Start on the Collect tab.'}</div>`;health()}
+  +tl(m?'on':x?'bad':'','Tubes verified',r.vt?esc(v)+', '+wo(r.vt,r.vb):'Not yet')+(r.et?tl('on','Details corrected',wo(r.et,r.eb)):'')
+  +`</ul><footer><span class="sy${r.d?' wait':''}">${r.d?'Not on Drive yet':'On Drive'}</span><span class="fb"><button onclick="editRec('${r.id}')">Edit</button>${hot?`<button class="dng" onclick="renew('${r.id}')">New code</button>`:''}<button onclick="reprint('${r.id}')">${ic('print')}Reprint</button><button class="dng" onclick="delRec('${r.id}')">Delete</button></span></footer></div>`}).join('')
+  ||`<div class="panel hint">${q||all?'No records match.':'No labels made today yet. Start on the Collect tab.'}</div>`;health();xb()}
 /* ---------- sync / backup ---------- */
-function mrg(s){const l=R[s.id];if(!l){R[s.id]=s;return}['uhid','name','age','sex','dev'].forEach(k=>{if(!l[k]&&s[k])l[k]=s[k]});
+const nz=s=>String(s||'').toUpperCase().replace(/[^A-Z0-9]/g,''),dgt=s=>String(s||'').replace(/\D/g,'');
+const ik=x=>x.iid||nz(x.name)+'|'+dgt(x.uhid);
+const same=(a,b)=>(a.iid||b.iid)?ik(a)===ik(b):((!dgt(a.uhid)||!dgt(b.uhid)||dgt(a.uhid)==dgt(b.uhid))&&(!nz(a.name)||!nz(b.name)||nz(a.name)==nz(b.name)));
+function relabel(oid,reset){const l=R[oid];if(!l)return null;const n={...l,id:newId(),dev:S.dev,d:1};
+ if(reset)['pt','pb','pv','pvb','vt','vb','vr','vn'].forEach(k=>delete n[k]);
+ delete R[oid];R[n.id]=n;S.rl=S.rl||[];S.rl.push({o:oid,n:n.id,name:l.name,t:now(),k:0});if(S.cl)delete S.cl[oid];
+ if(LR&&LR.id==oid){LR=n;RLB=1}AGAIN=1;RLN=1;return n}
+function mrg(s){const l=R[s.id];if(!l){if((S.gone||[]).includes(s.id)||(S.del||[]).some(x=>x.id==s.id))return;R[s.id]=s;return}
+ if(!same(l,s)){
+  if(l.d){relabel(s.id);R[s.id]=s;return}
+  S.cl=S.cl||{};S.cl[s.id]={a:l.name,au:l.uhid,b:s.name,bu:s.uhid};return}
+ if(S.cl&&S.cl[s.id])delete S.cl[s.id];
+ if(s.et&&(!l.et||s.et>l.et))['iid','uhid','name','age','sex','et','eb'].forEach(k=>{if(s[k]===undefined||s[k]==='')delete l[k];else l[k]=s[k]});
+ ['uhid','name','age','sex','dev'].forEach(k=>{if(!l[k]&&s[k])l[k]=s[k]});
  G.forEach(g=>{if(s[g[0]]&&(!l[g[0]]||s[g[0]]>l[g[0]]))g.forEach(k=>{if(s[k]!==undefined&&s[k]!=='')l[k]=s[k]})})}
+const alerts=()=>(S.rl||[]).some(x=>!x.k)||Object.keys(S.cl||{}).some(k=>R[k])||(S.hot||[]).some(k=>R[k]);
+function editRec(id){const r=R[id];if(!r)return;
+ if(S.url&&S.old!==false)return alert('Editing needs the new Code.gs on Drive. Wait for Synced at the top right, or check Settings. Nothing was changed.');
+ EDI=id;$('#e-nm').value=r.name||'';$('#e-ag').value=r.age||'';$('#e-sx').value=r.sex||'M';$('#e-uh').value=r.uhid||'';$('#ed').hidden=false;setTimeout(()=>$('#e-nm').focus(),50)}
+const editClose=()=>{$('#ed').hidden=true;EDI=null};
+function editSave(){const r=R[EDI];if(!r)return editClose();
+ const nm=$('#e-nm').value.trim(),uh=$('#e-uh').value.trim(),ag=$('#e-ag').value.trim(),sx=$('#e-sx').value;
+ if(!nm||!uh)return alert('Name and UHID are required');
+ if(nm==r.name&&uh==r.uhid&&ag==String(r.age||'')&&sx==(r.sex||''))return editClose();
+ if(!r.iid)r.iid=ik(r);
+ r.name=nm;r.uhid=uh;r.age=ag;r.sex=sx;r.et=now();r.eb=by();
+ editClose();touch(r);LR=r;RT='Corrected';regStat();reprint(r.id)}
+function delRec(id){const r=R[id];if(!r)return;
+ if(!S.url||S.old!==false)return alert('Deleting needs Drive sync and the new Code.gs. Wait for Synced at the top right, or check Settings. Nothing was deleted.');
+ if(!confirm('Delete '+r.name+' ('+sid(id)+') from this phone and from Drive, for every phone?\n\nA copy is kept in the Deleted tab of the Drive sheet. Use this only for test records or mistakes.'))return;
+ delete R[id];if(S.cl)delete S.cl[id];S.del=S.del||[];S.del.push({id,name:r.name,uhid:r.uhid,by:by(),t:now()});S.gone=(S.gone||[]).concat(id);save();recs();sync()}
+function renew(id){const r=R[id];if(!r)return;const fl=!!(S.cl&&S.cl[id]);
+ if(!confirm('Make a new code for '+r.name+'?\n\nPrint new labels and throw away every old label for this patient.'))return;
+ const n=relabel(id,fl);RLN=0;if(!n)return;
+ if(!fl&&S.url&&!S.old){S.del=S.del||[];S.del.push({id,name:r.name,uhid:r.uhid,by:by(),t:now()});S.gone=(S.gone||[]).concat(id)}
+ save();recs();reprint(n.id);sync()}
+function xb(){const e=$('#xb');if(!e)return;let o='';const sh=(a,f)=>a.slice(0,3).map(f).join('')+(a.length>3?`<p class="meta">and ${a.length-3} more</p>`:'');
+ const act=(...b)=>`<div class="acts">${b.join('')}</div>`;
+ if(S.old)o+=bn('bad','warn','Drive script is out of date','Paste the new Code.gs in Apps Script and deploy a New version. Until then Delete and clash protection do not work.');
+ if(S.cn)o+=`<div class="banner warn">${ic('warn')}<div><b>Station code changed</b><span>${esc(S.cn)}</span>${act('<button onclick="S.cn=\'\';save();xb()">OK</button>')}</div></div>`;
+ o+=sh((S.rl||[]).filter(x=>!x.k),x=>`<div class="banner bad" role="alert">${ic('xc')}<div><b>New labels needed for ${esc(x.name)}</b><span>Code ${esc(sid(x.o))} was also used for another patient. The new code is <b>${esc(sid(x.n))}</b>. Print new labels and throw away the old ones.</span>${act(`<button onclick="reprint('${x.n}')">${ic('print')}Show new labels</button>`,`<button onclick="(S.rl.find(y=>y.n=='${x.n}')||{}).k=1;save();xb()">Done</button>`)}</div></div>`);
+ const cl=Object.keys(S.cl||{}).filter(k=>R[k]);
+ o+=sh(cl,k=>{const c=S.cl[k];return`<div class="banner bad" role="alert">${ic('xc')}<div><b>One code, two patients</b><span>Code ${esc(sid(k))} is <b>${esc(c.a)}</b> on this phone but <b>${esc(c.b)}</b> on Drive. Do not use labels with this code.</span>${act(`<button onclick="renew('${k}')">New labels for ${esc(c.a)}</button>`)}</div></div>`});
+ const ht=(S.hot||[]).filter(k=>R[k]&&!(S.cl||{})[k]&&!(S.rl||[]).some(x=>x.o==k&&!x.k));
+ o+=sh(ht,k=>`<div class="banner bad" role="alert">${ic('xc')}<div><b>Code shared by two patients</b><span>Code ${esc(sid(k))} was printed for <b>${esc(R[k].name)}</b> and for another patient. Make new labels for ${esc(R[k].name)} and throw away the old ones.</span>${act(`<button onclick="renew('${k}')">New labels for ${esc(R[k].name)}</button>`)}</div></div>`);
+ e.innerHTML=o}
 function touch(r){r.d=1;save();recs();sync()}
 async function sync(manual){if(!S.url){if(manual)alert('Enter the Drive sync URL first');return}if(busy)return;busy=1;
- const ch=Object.values(R).filter(r=>r.d);setSt('Syncing','wait');
- try{const res=await fetch(S.url.trim(),{method:'POST',headers:{'Content-Type':'text/plain'},body:JSON.stringify({key:S.key,recs:ch.map(r=>{const o={...r};delete o.d;return o}),st:{uid:S.uid,code:S.dev,name:S.sname,t:now()}})});
+ const ch=Object.values(R).filter(r=>r.d),snap=ch.map(r=>{const o={...r};delete o.d;return o}),dl=(S.del||[]).slice();setSt('Syncing','wait');
+ try{const res=await fetch(S.url.trim(),{method:'POST',headers:{'Content-Type':'text/plain'},body:JSON.stringify({key:S.key,v:BUILD,recs:snap,del:dl,cl:Object.keys(S.cl||{}),st:OK2.test(S.dev||'')?{uid:S.uid,code:S.dev,name:S.sname,t:now()}:null})});
   const j=await res.json();if(j.err)throw new Error(j.err);
-  ch.forEach(r=>{if(R[r.id])delete R[r.id].d});(j.recs||[]).forEach(mrg);
+  S.old=j.ver!==BUILD;const bad=new Set(j.conflicts||[]);
+  snap.forEach(o=>{const r=R[o.id];if(r&&!bad.has(o.id)){const c={...r};delete c.d;if(JSON.stringify(c)===JSON.stringify(o))delete r.d}});
+  if(!S.old)S.del=(S.del||[]).filter(x=>!dl.some(y=>y.id==x.id));
+  if(j.gone){S.gone=j.gone;j.gone.forEach(id=>{delete R[id]})}
+  if(j.clashed)S.hot=j.clashed;
+  S.sts=j.stations||S.sts;
+  const cl0=Object.keys(S.cl||{}).join();(j.recs||[]).forEach(mrg);if(Object.keys(S.cl||{}).join()!==cl0&&Object.keys(S.cl||{}).length)AGAIN=1;
   const ids=new Set((j.recs||[]).map(x=>x.id));Object.values(R).forEach(r=>{if(!ids.has(r.id))r.d=1});
-  S.ls=now();S.dn=ids.size;S.err='';S.sheet=j.sheet||S.sheet;S.sts=j.stations||S.sts;S.clash=j.clash||'';save();recs();setSt(S.clash?'Change station code':'Synced '+now().slice(11,16),S.clash?'bad':'ok')}
+  if(j.clash&&S.auto){const o=S.dev;S.dev=rcode();S.cn='Code '+o+' was already used by "'+j.clash+'", so this phone now uses '+S.dev+'.';S.clash='';AGAIN=1;const di=document.querySelector('[data-k=dev]');if(di)di.value=S.dev}else S.clash=j.clash||'';
+  if(j.now){const sk=Date.parse(j.now.replace(' ','T')+'+05:30')-Date.now();S.clk=Math.abs(sk)>=120000?Math.round(sk/60000):0}
+  S.ls=now();S.dn=ids.size;S.err='';S.sheet=j.sheet||S.sheet;save();recs();setSt(S.clash?'Change station code':alerts()?'Action needed':'Synced '+now().slice(11,16),S.clash||alerts()?'bad':'ok');
+  if(RLB&&LR&&R[LR.id]){RLB=0;safeLabels(LR,+$('#pc').value||1)}
+  if(RLN){RLN=0;announce('mismatch');scrollTo({top:0,behavior:'smooth'})}}
  catch(e){S.err=e.message;save();const n=Object.values(R).filter(r=>r.d).length;setSt((navigator.onLine?'Sync problem':'Offline')+(n?', '+n+' pending':''),navigator.onLine?'bad':'wait');health();if(manual)alert('Sync failed: '+e.message+'\nOpen Settings > Test Drive connection.')}
- regStat();busy=0}
-function regStat(){if(!LR)return;const r=R[LR.id],e=$('#reg');e.hidden=false;e.className='banner '+(r&&r.d?'wait':'ok');
- e.innerHTML=ic(r&&r.d?'sync':'okc')+`<div><b>Registered <span class="id">${sid(LR.id)}</span></b><span>${esc(LR.name)}. ${!r?'':r.d?(S.url?'Saved on this phone, waiting to upload to Drive.':'Saved on this phone. Drive is not set up yet (Settings).'):'Backed up to Drive.'}</span></div>`}
-function health(){const el=$('#hl');if(!el)return;const a=Object.values(R),p=a.filter(r=>r.d).length,bad=S.err||S.clash,
- state=!S.url?'wait':bad?'bad':p?'wait':'ok',txt=!S.url?'Drive not set up':S.clash?'Station code clash':S.err?'Sync problem':p?p+' waiting to upload':'All backed up',row=(k,v)=>`<dt>${k}</dt><dd>${v}</dd>`;
+ regStat();busy=0;if(AGAIN){AGAIN=0;setTimeout(()=>sync(),300)}}
+function regStat(){if(!LR)return;const r=R[LR.id],e=$('#reg');e.hidden=false;
+ if(r&&isHot(LR.id)){e.className='banner bad';e.innerHTML=ic('xc')+`<div><b>Do not use these labels</b><span>Code ${sid(LR.id)} is also used by another patient. See the red box at the top of the page.</span></div>`;return}
+ e.className='banner '+(r&&r.d?'wait':'ok');
+ e.innerHTML=ic(r&&r.d?'sync':'okc')+`<div><b>${RT} <span class="id">${sid(LR.id)}</span></b><span>${esc(LR.name)}. ${!r?'':r.d?(S.url?'Saved on this phone, waiting to upload to Drive.':'Saved on this phone. Drive is not set up yet (Settings).'):'Backed up to Drive.'}</span></div>`}
+function health(){const el=$('#hl');if(!el)return;const a=Object.values(R),p=a.filter(r=>r.d).length,bad=S.err||S.clash||S.old,
+ state=!S.url?'wait':bad?'bad':p?'wait':'ok',txt=!S.url?'Drive not set up':S.old?'Update Code.gs':S.clash?'Station code clash':S.err?'Sync problem':p?p+' waiting to upload':'All backed up',row=(k,v)=>`<dt>${k}</dt><dd>${v}</dd>`;
  el.className='panel hl'+(state=='ok'?'':' '+state);
 
- el.innerHTML=`<div class="hd"><h2>Backup</h2><span class="sy${state=='ok'?'':' '+state}">${txt}</span></div><dl>${row('Records on this phone',a.length)}${row('Last sync',S.ls?fmt(S.ls):'Never')}${S.dn!=null?row('Records on Drive',S.dn):''}${row('This phone',esc(S.sname||'No name yet')+', code <span class="id">'+esc(S.dev||'?')+'</span>')}</dl>`
+ el.innerHTML=`<div class="hd"><h2>Backup</h2><span class="sy${state=='ok'?'':' '+state}">${txt}</span></div><dl>${row('Records on this phone',a.length)}${row('Last sync',S.ls?fmt(S.ls):'Never')}${S.dn!=null?row('Records on Drive',S.dn):''}${row('App version',BUILD)}${row('This phone',esc(S.sname||'No name yet')+', code <span class="id">'+esc(S.dev||'?')+'</span>')}</dl>`
  +(!S.url?'<p class="meta">Add the Drive sync URL under Drive backup to start backing up.</p>':'')
  +(S.err?`<div class="al">Last problem: ${esc(S.err)}</div>`:'')
+ +(S.old?`<div class="al">The Drive script is older than this app. Paste the new Code.gs and deploy a New version.</div>`:'')
+ +(S.clk?`<div class="al">This phone's clock is ${Math.abs(S.clk)} min ${S.clk>0?'slow':'fast'}. Set Date and time to Automatic in Android settings.</div>`:'')
+ +((S.del||[]).length?`<p class="meta">${S.del.length} deletion${S.del.length>1?'s':''} waiting to reach Drive.</p>`:'')
  +(S.clash?`<div class="al">Code ${esc(S.dev)} is already used by "${esc(S.clash)}". Change this phone's code below.</div>`:'')
  +(S.sts&&S.sts.length?`<p class="sub">Stations (${S.sts.length})</p><ul>${S.sts.map(x=>`<li><span>${esc(x.name||'No name')}, <span class="id">${esc(x.code)}</span></span><span>seen ${fmt(x.last)}</span></li>`).join('')}</ul>`:'')
  +(S.sheet?`<a href="${esc(S.sheet)}" target="_blank" rel="noopener">Open the Drive sheet</a>`:'')}
 async function testDrive(){const o=$('#diag');if(!S.url)return o.innerHTML=dgl(false,'Enter the Drive sync URL first.');o.textContent='Testing...';
- try{const r=await fetch(S.url.trim(),{method:'POST',headers:{'Content-Type':'text/plain'},body:JSON.stringify({key:S.key,recs:[],st:{uid:S.uid,code:S.dev,name:S.sname,t:now()}})}),t=await r.text();let j;
+ try{const r=await fetch(S.url.trim(),{method:'POST',headers:{'Content-Type':'text/plain'},body:JSON.stringify({key:S.key,v:BUILD,recs:[],st:OK2.test(S.dev||'')?{uid:S.uid,code:S.dev,name:S.sname,t:now()}:null})}),t=await r.text();let j;
   try{j=JSON.parse(t)}catch(x){return o.innerHTML=dgl(false,'The address answered with a web page instead of data (usually a Google sign-in page). In Apps Script: Deploy > Manage deployments > edit > Who has access = <b>Anyone</b> > Deploy.')}
   if(j.err)return o.innerHTML=dgl(false,esc(j.err)+(/key/i.test(j.err)?' The key here must be exactly the KEY in Code.gs.':''));
-  o.innerHTML=dgl(true,'Drive is reachable. Drive holds <b>'+j.recs.length+'</b> records.'+(j.sheet?' <a href="'+esc(j.sheet)+'" target="_blank" rel="noopener">Open the sheet</a>':''));sync()}
+  o.innerHTML=(j.ver!==BUILD?dgl(false,'The Drive script is old. Paste the new Code.gs in Apps Script and deploy a New version.'):'')+dgl(true,'Drive is reachable. Drive holds <b>'+j.recs.length+'</b> records.'+(j.sheet?' <a href="'+esc(j.sheet)+'" target="_blank" rel="noopener">Open the sheet</a>':''));sync()}
  catch(e){o.innerHTML=dgl(false,'Cannot reach the script ('+esc(e.message)+'). Check: (1) the URL is the web-app URL ending in /exec, (2) access is set to Anyone, (3) this phone has internet. Quick test: open the URL in Chrome. It must show "GFC backend OK" without asking you to sign in.')}}
 function dl(n,t,m){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([t],{type:m}));a.download=n;a.click()}
 const csv=()=>dl('gfc-'+now().slice(0,10)+'.csv',[COLS.join(','),...Object.values(R).map(r=>COLS.map(c=>'"'+String(r[c]??'').replace(/"/g,'""')+'"').join(','))].join('\n'),'text/csv');
 const bak=()=>dl('gfc-backup-'+now().slice(0,10)+'.json',JSON.stringify(R),'application/json');
 $('#rs').onchange=async e=>{try{const j=JSON.parse(await e.target.files[0].text());Object.values(j).forEach(s=>{mrg(s);R[s.id].d=1});save();recs();sync();alert('Restored '+Object.keys(j).length+' records')}catch(x){alert('Bad backup file')}e.target.value=''};
 /* ---------- init ---------- */
-document.querySelectorAll('[data-k]').forEach(e=>{e.value=S[e.dataset.k]??'';e.oninput=()=>{let v=e.type=='number'?+e.value:e.value;if(e.dataset.k=='dev'){v=v.toUpperCase().replace(/[^A-Z0-9]/g,'').slice(0,2);e.value=v}S[e.dataset.k]=v;save();hdr()};if(['dev','sname','url','key'].includes(e.dataset.k))e.onchange=()=>sync()});
+document.querySelectorAll('[data-k]').forEach(e=>{e.value=S[e.dataset.k]??'';e.oninput=()=>{let v=e.type=='number'?+e.value:e.value;if(e.dataset.k=='dev'){v=v.toUpperCase().replace(/[^A-Z0-9]/g,'').slice(0,2);e.value=v;S.auto=0;S.cn=''}S[e.dataset.k]=v;save();hdr()};if(['dev','sname','url','key'].includes(e.dataset.k))e.onchange=()=>sync()});
 addEventListener('online',()=>sync());setInterval(()=>{if(!document.hidden)sync()},60000);
 /* ---------- header, install ---------- */
 const setSt=(t,s)=>{const e=$('#st');e.textContent=t;e.dataset.s=s};
+$('#st').onclick=()=>scrollTo({top:0,behavior:'smooth'});
 function hdr(){$('#stn').textContent=S.sname||'This phone';if(!S.url)setSt('Drive not set up','wait')}
 let DIP=null;const standalone=()=>matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
 function instUI(){const web=/^https?:$/.test(location.protocol);document.querySelectorAll('.install').forEach(b=>{b.hidden=!web||standalone()||(b.dataset.dis&&!!S.hideInst);const btn=b.querySelector('.ib'),h=b.querySelector('.ih');btn.hidden=!DIP;h.textContent=DIP?'Opens like a normal app and works without internet.':'In Chrome, tap the menu (three dots), then Install app or Add to Home screen.'})}
@@ -1382,6 +1477,7 @@ addEventListener('beforeinstallprompt',e=>{e.preventDefault();DIP=e;instUI()});
 addEventListener('appinstalled',()=>{DIP=null;instUI()});
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
 if(!live()){const w=$('#warn');w.hidden=false;w.innerHTML=ic('warn')+'<div><b>Live camera is off</b><span>This copy was opened from the phone storage, so Chrome blocks the live camera. The scan buttons will open your camera app to take a photo instead. For live scanning, open the app from its https link.</span></div>'}
+if(S.bv!==BUILD){S.bv=BUILD;delete S.old;save()}
 if(!S.uid){S.uid=Math.random().toString(36).slice(2,10)+Date.now().toString(36);save()}
 new MutationObserver(topBtn).observe($('#res'),{childList:true});
 hdr();instUI();segs();
